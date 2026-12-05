@@ -1,0 +1,32 @@
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: rentease-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rentease
+      POSTGRES_PASSWORD: rentease_password
+      POSTGRES_DB: rentease_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - rentease_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rentease -d rentease_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: rentease-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - rentease_redis_data:/data
+
+volumes:
+  rentease_postgres_data:
+  rentease_redis_data:
