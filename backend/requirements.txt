@@ -13,3 +13,5 @@ bcrypt==4.0.1
 email-validator
 
 psycopg[binary]>=3.2,<4.0
+
+aiosmtplib>=3.0,<5.0
